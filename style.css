@@ -303,6 +303,10 @@ header {
   background-color: var(--gg-dark);
   padding: 80px 20px;
 }
+#home-page .signatures-section .section-wrapper {
+  padding-top: 0;
+  padding-bottom: 0;
+}
 .signatures-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
@@ -311,21 +315,28 @@ header {
 .sig-card {
   background: var(--gg-brown);
   border: 1px solid rgba(196, 136, 10, 0.2);
-  border-radius: 4px; padding: 36px 28px;
+  border-radius: 4px; padding: 0 0 28px;
   text-align: center; transition: all 0.3s ease;
+  overflow: hidden;
 }
 .sig-card:hover {
   border-color: var(--gg-amber);
   transform: translateY(-4px);
   box-shadow: 0 8px 30px rgba(196, 136, 10, 0.15);
 }
-.sig-card .sig-icon {
-  font-size: 2.8rem; margin-bottom: 16px; display: block;
+.sig-card .sig-photo {
+  display: block; width: 100%; aspect-ratio: 4 / 3;
+  object-fit: cover; object-position: center 40%;
+  border-bottom: 1px solid rgba(196, 136, 10, 0.28);
 }
 .sig-card h3 {
-  font-size: 1.3rem; color: var(--gg-amber); margin-bottom: 10px;
+  font-size: 1.3rem; color: var(--gg-amber);
+  margin: 22px 24px 10px;
 }
-.sig-card p { font-size: 0.95rem; color: var(--gg-stone); line-height: 1.6; }
+.sig-card p {
+  font-size: 0.95rem; color: var(--gg-stone); line-height: 1.6;
+  margin: 0 24px;
+}
 
 /* =========================================================
    8. Homepage — Join the List (inline mini form)
@@ -373,7 +384,28 @@ header {
   text-align: center; padding: 20px;
 }
 .story-image-placeholder .ph-icon { font-size: 2.5rem; opacity: 0.5; }
-.story-image img { width: 100%; border-radius: 4px; }
+.story-image {
+  margin: 0;
+  background: var(--gg-medium);
+  border-radius: 4px;
+  overflow: hidden;
+  border: 1px solid rgba(196,136,10,0.28);
+}
+.story-image img {
+  width: 100%;
+  height: 420px;
+  object-fit: cover;
+  display: block;
+  border-radius: 0;
+}
+.story-image figcaption {
+  padding: 14px 16px 16px;
+  font-family: 'Playfair Display', Georgia, serif;
+  color: var(--gg-amber);
+  font-size: 1.15rem;
+  text-align: center;
+  letter-spacing: 0.2px;
+}
 
 .timeline {
   border-left: 3px solid var(--gg-gold);
@@ -969,6 +1001,27 @@ footer {
   .food-gallery { grid-template-columns: 1fr; }
   .food-gallery-item.wide { grid-column: span 1; aspect-ratio: 1 / 1; }
   .food-gallery-item.full { aspect-ratio: 16 / 9; }
+}
+
+/* The Spread — section bands between photo grids */
+.spread-band { padding: 8px 0 10px; }
+.spread-head {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 42px 20px 0;
+  text-align: center;
+}
+.spread-head .section-title { margin-bottom: 8px; }
+.spread-head .spread-lede {
+  color: var(--gg-stone);
+  font-size: 1.02rem;
+  font-style: italic;
+  margin: 0 auto;
+}
+.spread-band .food-gallery { padding-top: 26px; padding-bottom: 36px; }
+@media (max-width: 768px) {
+  .story-image img { height: 260px; }
+  .spread-head { padding-top: 28px; }
 }
 
 /* Mobile hero tidy (banners 2026-10-12) */
