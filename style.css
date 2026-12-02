@@ -303,6 +303,10 @@ header {
   background-color: var(--gg-dark);
   padding: 80px 20px;
 }
+#home-page .signatures-section .section-wrapper {
+  padding-top: 0;
+  padding-bottom: 0;
+}
 .signatures-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
@@ -311,21 +315,28 @@ header {
 .sig-card {
   background: var(--gg-brown);
   border: 1px solid rgba(196, 136, 10, 0.2);
-  border-radius: 4px; padding: 36px 28px;
+  border-radius: 4px; padding: 0 0 28px;
   text-align: center; transition: all 0.3s ease;
+  overflow: hidden;
 }
 .sig-card:hover {
   border-color: var(--gg-amber);
   transform: translateY(-4px);
   box-shadow: 0 8px 30px rgba(196, 136, 10, 0.15);
 }
-.sig-card .sig-icon {
-  font-size: 2.8rem; margin-bottom: 16px; display: block;
+.sig-card .sig-photo {
+  display: block; width: 100%; aspect-ratio: 4 / 3;
+  object-fit: cover; object-position: center 40%;
+  border-bottom: 1px solid rgba(196, 136, 10, 0.28);
 }
 .sig-card h3 {
-  font-size: 1.3rem; color: var(--gg-amber); margin-bottom: 10px;
+  font-size: 1.3rem; color: var(--gg-amber);
+  margin: 22px 24px 10px;
 }
-.sig-card p { font-size: 0.95rem; color: var(--gg-stone); line-height: 1.6; }
+.sig-card p {
+  font-size: 0.95rem; color: var(--gg-stone); line-height: 1.6;
+  margin: 0 24px;
+}
 
 /* =========================================================
    8. Homepage — Join the List (inline mini form)
