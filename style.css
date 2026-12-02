@@ -329,6 +329,7 @@ header {
   object-fit: cover; object-position: center 40%;
   border-bottom: 1px solid rgba(196, 136, 10, 0.28);
 }
+.sig-card .sig-photo-center { object-position: center center; }
 .sig-card h3 {
   font-size: 1.3rem; color: var(--gg-amber);
   margin: 22px 24px 10px;
